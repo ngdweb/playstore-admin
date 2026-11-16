@@ -12,9 +12,17 @@ export const APP_PLATFORM_OPTIONS = [
   { value: "react",          label: "React" },
 ];
 
+// App vs Game. Existing apps (created before this field) have no `type`; the UI
+// treats a missing value as "app", so every app still counts as one or the other.
+export const APP_TYPE_OPTIONS = [
+  { value: "app",  label: "App" },
+  { value: "game", label: "Game" },
+];
+
 export const APP_FIELDS = [
   { key: "accountId",            label: "Account",               type: "accountRef", required: true, inTable: true },
   { key: "appName",              label: "App Name",              type: "text",    required: true, inTable: true },
+  { key: "type",                 label: "Type",                  type: "select",  options: APP_TYPE_OPTIONS, required: true, inTable: true, hint: "App / Game" },
   // storeAware: label + placeholder adapt to the selected account's Store (Android/iOS).
   { key: "appUrl",               label: "App URL",               type: "url",     inTable: true, storeAware: true },
   { key: "iconUrl",              label: "Icon URL",              type: "url" },

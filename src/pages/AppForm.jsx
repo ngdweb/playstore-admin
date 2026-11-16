@@ -26,7 +26,7 @@ export default function AppForm() {
 
   // Pre-select account when arriving from an account detail page.
   const preAccountId = searchParams.get("accountId");
-  const initialData = existing ?? (preAccountId ? { accountId: preAccountId } : {});
+  const initialData = existing ?? { type: "app", ...(preAccountId ? { accountId: preAccountId } : {}) };
 
   // `from` lets the caller (e.g. the account detail screen) say where to return to.
   const from = searchParams.get("from");

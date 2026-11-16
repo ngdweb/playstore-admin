@@ -30,7 +30,7 @@ export const PORTFOLIO_TECH_OPTIONS = [
 export const PORTFOLIO_APP_FIELDS = [
   { key: "appName",    label: "Name",            type: "text",   required: true },
   { key: "clientName", label: "Client",          type: "text" },
-  { key: "type",       label: "Type",            type: "select", options: PORTFOLIO_TYPE_OPTIONS, required: true },
+  { key: "type",       label: "Type",            type: "select", options: PORTFOLIO_TYPE_OPTIONS, required: true, hint: "App / Game / Website" },
   { key: "storeType",  label: "Store",           type: "select", options: STORE_OPTIONS, showIf: "type", showIfValue: STORE_TYPES },
   { key: "platform",   label: "Platform / Tech", type: "select", options: PORTFOLIO_TECH_OPTIONS },
   { key: "appStatus",  label: "Status",          type: "select", options: APP_STATUS_OPTIONS },

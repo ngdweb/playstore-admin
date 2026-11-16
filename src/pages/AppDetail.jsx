@@ -32,7 +32,7 @@ const newId = () =>
   (crypto.randomUUID && crypto.randomUUID()) || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 // Fields rendered by the header / link chips / notes — kept out of the detail grid.
-const HEADER_KEYS = ["accountId", "appName", "appStatus", "platform", "iconUrl"];
+const HEADER_KEYS = ["accountId", "appName", "appStatus", "platform", "iconUrl", "type"];
 const LINK_KEYS = ["appUrl", "figmaUrl", "privacyUrl", "websiteUrl"];
 
 // Grouped sections for the detail grid. Anything in the config that isn't listed
@@ -176,6 +176,15 @@ export default function AppDetail() {
 
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                 {visible("appStatus") && <StatusBadge value={app.appStatus} />}
+                {visible("type") && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      app.type === "game" ? "bg-violet-100 text-violet-700" : "bg-sky-100 text-sky-700"
+                    }`}
+                  >
+                    {app.type === "game" ? "Game" : "App"}
+                  </span>
+                )}
                 <StoreBadge storeType={app.storeType} />
                 {visible("platform") && platformLabel && (
                   <Chip>{platformLabel}</Chip>

@@ -11,7 +11,7 @@ import {
   Smartphone,
   Apple,
 } from "lucide-react";
-import { APP_FIELDS, APP_STATUS_OPTIONS, APP_PLATFORM_OPTIONS } from "../config/appFields";
+import { APP_FIELDS, APP_STATUS_OPTIONS, APP_PLATFORM_OPTIONS, APP_TYPE_OPTIONS } from "../config/appFields";
 import { STORE_OPTIONS } from "../config/accountFields";
 import { useData } from "../context/DataContext";
 import { usePermissions } from "../hooks/usePermissions";
@@ -63,13 +63,18 @@ export default function AppsList() {
 
   const rows = useMemo(
     () =>
-      applyFilters(source, {
-        search,
-        searchKeys: ["appName", "appUrl", "admobAccount", "collaborationCompany"],
-        equals: filterEquals,
-        ranges,
-        sort,
-      }),
+      applyFilters(
+        // Apps created before the `type` field have no value; treat them as
+        // "app" so every app is counted and filterable as either App or Game.
+        source.map((a) => (a.type ? a : { ...a, type: "app" })),
+        {
+          search,
+          searchKeys: ["appName", "appUrl", "admobAccount", "collaborationCompany"],
+          equals: filterEquals,
+          ranges,
+          sort,
+        }
+      ),
     [source, search, filterEquals, ranges, sort]
   );
 
@@ -106,6 +111,7 @@ export default function AppsList() {
       label: "Account",
       options: accounts.map((a) => ({ value: a.id, label: a.accountName })),
     },
+    { type: "select", key: "type", label: "Type", options: APP_TYPE_OPTIONS },
     { type: "select", key: "storeType", label: "Store", options: STORE_OPTIONS },
     { type: "select", key: "appStatus", label: "App Status", options: APP_STATUS_OPTIONS },
     { type: "select", key: "platform", label: "Platform", options: APP_PLATFORM_OPTIONS },
@@ -276,6 +282,15 @@ function AppCard({ app, viewingArchived, can, onOpen, onEdit, onArchive, onResto
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <StatusBadge value={app.appStatus} />
+        <span
+          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+            (app.type || "app") === "game"
+              ? "bg-violet-100 text-violet-700"
+              : "bg-sky-100 text-sky-700"
+          }`}
+        >
+          {(app.type || "app") === "game" ? "Game" : "App"}
+        </span>
         {platformLabel && (
           <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
             {platformLabel}

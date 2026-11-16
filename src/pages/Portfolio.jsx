@@ -18,7 +18,7 @@ import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
 import { usePermissions } from "../hooks/usePermissions";
 import { useToast } from "../context/ToastContext";
-import { PORTFOLIO_APP_FIELDS, PORTFOLIO_TECH_OPTIONS } from "../config/portfolioAppFields";
+import { PORTFOLIO_APP_FIELDS, PORTFOLIO_TECH_OPTIONS, PORTFOLIO_TYPE_OPTIONS } from "../config/portfolioAppFields";
 import { APP_PLATFORM_OPTIONS } from "../config/appFields";
 import { createEntity, updateEntity, deleteEntity } from "../lib/firestoreHelpers";
 import { exportText } from "../lib/exportText";
@@ -66,6 +66,7 @@ export default function Portfolio() {
   const [search, setSearch] = useState("");
   const [platform, setPlatform] = useState("all");
   const [kind, setKind] = useState("all");
+  const [cat, setCat] = useState("all"); // App / Game / Website (the `type` field)
   const [accountId, setAccountId] = useState("all");
 
   const [formOpen, setFormOpen] = useState(false);
@@ -140,6 +141,8 @@ export default function Portfolio() {
   const rows = useMemo(() => {
     let out = merged;
     if (kind !== "all") out = out.filter((a) => a._kind === kind);
+    // Category = the App / Game / Website `type`; missing values count as "app".
+    if (cat !== "all") out = out.filter((a) => (a.type || "app") === cat);
     // Selecting an account narrows to that account's apps (client apps have none).
     if (accountId !== "all") out = out.filter((a) => a.accountId === accountId);
     if (platform === "website") out = out.filter((a) => a.type === "website");
@@ -154,7 +157,7 @@ export default function Portfolio() {
       );
     }
     return [...out].sort((a, b) => String(a.appName ?? "").localeCompare(String(b.appName ?? "")));
-  }, [merged, platform, search, kind, accountId]);
+  }, [merged, platform, search, kind, cat, accountId]);
 
 
   const openAdd = () => {
@@ -286,6 +289,18 @@ export default function Portfolio() {
             </button>
           ))}
         </div>
+        <select
+          value={cat}
+          onChange={(e) => setCat(e.target.value)}
+          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        >
+          <option value="all">All types</option>
+          {PORTFOLIO_TYPE_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
         {accountOptions.length > 0 && (
           <select
             value={accountId}

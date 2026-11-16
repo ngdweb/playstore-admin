@@ -85,6 +85,7 @@ export default function EntityForm({
         <label className="mb-1 block text-sm font-medium text-slate-700">
           {label}
           {f.required && <span className="text-red-500"> *</span>}
+          {f.hint && <span className="ml-2 text-xs font-normal text-slate-400">{f.hint}</span>}
           {f.sensitive && (
             <span className="ml-2 text-xs font-normal text-amber-600">sensitive</span>
           )}
