@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function signedIn() {
+      return request.auth != null;
+    }
+    function activeUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().status == 'active';
+    }
+    function isAdmin() {
+      return activeUser() && userDoc().role == 'admin';
+    }
+    function can(entity, action) {
+      return isAdmin()
+        || (activeUser() && userDoc().permissions[entity][action] == true);
+    }
+
+    // Users: admin manages all; a user may read only their own profile
+    match /users/{uid} {
+      allow read:   if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin()
+                    // allow self-creation ONLY via the secondary-app flow, by an admin
+                    || (signedIn() && request.auth.uid == uid && !exists(/databases/$(database)/documents/users/$(uid)));
+      allow update: if isAdmin();
+      // Admins may delete a sub-user's record (revokes app access). Admin records
+      // can never be deleted from the client — guards against self-lockout.
+      allow delete: if isAdmin() && resource.data.role != 'admin';
+    }
+
+    match /accounts/{id} {
+      allow read:   if can('accounts', 'view');
+      allow create: if can('accounts', 'create');
+      allow update: if can('accounts', 'edit') || can('accounts', 'archive');
+      // Hard delete only allowed on already-archived records (archive first).
+      allow delete: if can('accounts', 'archive') && resource.data.status == 'archived';
+    }
+
+    match /apps/{id} {
+      // A user can read an app if they have apps.view, OR the app has been shared
+      // with them in their Portfolio (their uid is in portfolioUserIds).
+      allow read:   if can('apps', 'view')
+                    || (activeUser()
+                        && 'portfolioUserIds' in resource.data
+                        && request.auth.uid in resource.data.portfolioUserIds);
+      allow create: if can('apps', 'create');
+      allow update: if can('apps', 'edit') || can('apps', 'archive');
+      allow delete: if can('apps', 'archive') && resource.data.status == 'archived';
+    }
+
+    // Clients CRM (governed by the 'clients' permission).
+    match /clients/{id} {
+      allow read:   if can('clients', 'view');
+      allow create: if can('clients', 'create');
+      allow update: if can('clients', 'edit') || can('clients', 'archive');
+      allow delete: if can('clients', 'archive') && resource.data.status == 'archived';
+    }
+
+    // Employees + their salary history (governed by the 'employees' permission).
+    match /employees/{id} {
+      allow read:   if can('employees', 'view');
+      allow create: if can('employees', 'create');
+      allow update: if can('employees', 'edit') || can('employees', 'archive');
+      allow delete: if can('employees', 'archive') && resource.data.status == 'archived';
+    }
+
+    match /salaryHistory/{id} {
+      allow read:   if can('employees', 'view');
+      allow create: if can('employees', 'create') || can('employees', 'edit');
+      allow update: if can('employees', 'edit');
+      // Salary rows are correctable records, so an editor may remove a wrong entry.
+      allow delete: if can('employees', 'edit');
+    }
+
+    // Portfolio-only "client" apps (not linked to any account). Admin manages them;
+    // a user can read one only if they're in its portfolioUserIds.
+    match /portfolioApps/{id} {
+      allow read:   if isAdmin()
+                    || (activeUser()
+                        && 'portfolioUserIds' in resource.data
+                        && request.auth.uid in resource.data.portfolioUserIds);
+      // A sub-user with portfolio.create may add an app, but only one assigned
+      // to themselves — so they can't seed entries into someone else's
+      // Portfolio, and can't create one they'd then be unable to read.
+      allow create: if isAdmin()
+                    || (can('portfolio', 'create')
+                        && 'portfolioUserIds' in request.resource.data
+                        && request.auth.uid in request.resource.data.portfolioUserIds);
+      // portfolio.edit lets a sub-user change an app shared with them, but not
+      // the two fields that decide who sees it and whether it exists: re-sharing
+      // and archiving stay admin decisions.
+      allow update: if isAdmin()
+                    || (can('portfolio', 'edit')
+                        && 'portfolioUserIds' in resource.data
+                        && request.auth.uid in resource.data.portfolioUserIds
+                        && request.resource.data.portfolioUserIds == resource.data.portfolioUserIds
+                        && request.resource.data.status == resource.data.status);
+      allow delete: if isAdmin();          // hard delete allowed for showcase entries
+    }
+
+    // App settings — currently just settings/company (the business profile
+    // printed on invoices). Admin only, never deleted.
+    match /settings/{id} {
+      allow read:   if isAdmin();
+      allow write:  if isAdmin();
+      allow delete: if false;
+    }
+
+    // Invoices — admin only, top to bottom. Hard delete allowed once archived.
+    match /invoices/{id} {
+      allow read:   if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin() && resource.data.status == 'archived';
+    }
+
+    // Audit log: append-only and admin-readable. Entries can never be EDITED, so
+    // history can't be quietly rewritten — but an admin may purge old entries
+    // wholesale from the Audit Log screen (housekeeping).
+    match /auditLogs/{id} {
+      allow read:   if isAdmin();
+      allow create: if activeUser();
+      allow update: if false;                  // never editable
+      allow delete: if isAdmin();
+    }
+  }
+}

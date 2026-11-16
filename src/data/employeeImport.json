@@ -1,0 +1,1737 @@
+[
+ {
+  "employee": {
+   "fullName": "Busa Ankur",
+   "qualification": "BE-CSE(Om shanti eng.)",
+   "passingYear": "2013",
+   "position": "php",
+   "joinDate": "2014-07-17",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2015-01-01",
+   "hasStipend": false,
+   "salary": 6000,
+   "notes": "Sheet platform: PHP\nStiepend: No stipend"
+  },
+  "history": [
+   {
+    "effectiveDate": "2015-01-01",
+    "amount": 6000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Dhanani Nirav",
+   "qualification": "BE-it(Om shanti eng.)",
+   "passingYear": "2014",
+   "percentage": "7.09",
+   "position": "android",
+   "joinDate": "2015-01-03",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2015-01-09",
+   "salary": 8000,
+   "notes": "Sheet platform: Android\nStipend start: 2015-01-06"
+  },
+  "history": [
+   {
+    "effectiveDate": "2015-01-09",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2015-01-09",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": "date inferred from sheet"
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Pansuriya Milan",
+   "qualification": "BE-CSE(Parul eng.)",
+   "passingYear": "2014",
+   "percentage": "6.69",
+   "position": "android",
+   "joinDate": "2015-04-15",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "notes": "Sheet platform: Android\nStipend start: 2015-01-08"
+  },
+  "history": []
+ },
+ {
+  "employee": {
+   "fullName": "Pansuriya Sagar",
+   "qualification": "MCA(Sunshine)",
+   "passingYear": "2015",
+   "percentage": "5.6",
+   "position": "android",
+   "joinDate": "2015-05-19",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "notes": "Sheet platform: Android"
+  },
+  "history": []
+ },
+ {
+  "employee": {
+   "fullName": "Bhavin solanki",
+   "qualification": "BCA",
+   "passingYear": "2015",
+   "percentage": "6.336",
+   "position": "android",
+   "joinDate": "2016-12-20",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2017-01-04",
+   "hasStipend": true,
+   "stipendAmount": 3000,
+   "salary": 10000,
+   "notes": "Sheet platform: Android"
+  },
+  "history": [
+   {
+    "effectiveDate": "2017-02-01",
+    "amount": 3000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2017-01-04",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2018-04-01",
+    "amount": 10000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Baraiya Hardik",
+   "qualification": "BCA",
+   "passingYear": "2017",
+   "percentage": "68",
+   "position": "ios",
+   "joinDate": "2017-06-27",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2018-01-01",
+   "hasStipend": true,
+   "stipendAmount": 3000,
+   "salary": 8000,
+   "notes": "Sheet platform: iPhone"
+  },
+  "history": [
+   {
+    "effectiveDate": "2017-09-27",
+    "amount": 3000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2018-01-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Kevin Kurien",
+   "qualification": "BE-cse",
+   "passingYear": "2018",
+   "percentage": "6.67",
+   "position": "android",
+   "joinDate": "2018-02-19",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 1,
+   "salaryStartDate": "2018-09-19",
+   "salary": 8000,
+   "notes": "Sheet platform: Android\nStiepend: 1 month leave"
+  },
+  "history": [
+   {
+    "effectiveDate": "2018-09-19",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Dhaval dave",
+   "qualification": "MCA",
+   "passingYear": "2019",
+   "percentage": "68",
+   "position": "bde",
+   "joinDate": "2020-08-01",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2020-08-01",
+   "salary": 12000,
+   "notes": "Sheet platform: BDE"
+  },
+  "history": [
+   {
+    "effectiveDate": "2020-08-01",
+    "amount": 12000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Bhargav ghodasara",
+   "qualification": "BE(goverment)",
+   "passingYear": "2016",
+   "position": "android",
+   "joinDate": "2016-01-01",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2016-01-06",
+   "salary": 40000,
+   "notes": "Sheet platform: Android\nStipend start: 2016-01-04"
+  },
+  "history": [
+   {
+    "effectiveDate": "2016-01-06",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2017-06-01",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2018-06-01",
+    "amount": 17000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2019-06-01",
+    "amount": 25000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2020-08-01",
+    "amount": 33000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-08-01",
+    "amount": 40000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Dipak kakaniya",
+   "qualification": "M.com",
+   "passingYear": "2015",
+   "percentage": "0.6",
+   "position": "ios",
+   "joinDate": "2016-06-10",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2017-06-04",
+   "hasStipend": true,
+   "stipendAmount": 3000,
+   "salary": 41000,
+   "notes": "Sheet platform: iPhone"
+  },
+  "history": [
+   {
+    "effectiveDate": "2017-02-01",
+    "amount": 3000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2017-06-04",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2018-04-01",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2019-04-01",
+    "amount": 18000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2019-10-01",
+    "amount": 26000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2020-12-01",
+    "amount": 34000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-12-01",
+    "amount": 41000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Jagruti makwana",
+   "qualification": "BCA",
+   "passingYear": "2014",
+   "position": "ios",
+   "joinDate": "2020-06-22",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2020-12-01",
+   "salary": 8000,
+   "notes": "Sheet platform: IPhone\nStipend start: 2020-10-22"
+  },
+  "history": [
+   {
+    "effectiveDate": "2020-12-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Gautam sakhiya",
+   "qualification": "Diploma Eng",
+   "passingYear": "2021",
+   "position": "ios",
+   "joinDate": "2021-06-09",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 6,
+   "hasStipend": true,
+   "stipendAmount": 4000,
+   "salary": 4000,
+   "notes": "Sheet platform: IPhone\nSalary: 6 month training"
+  },
+  "history": [
+   {
+    "effectiveDate": "2021-12-06",
+    "amount": 4000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Meera Pansuriya",
+   "qualification": "BE",
+   "passingYear": "2019",
+   "percentage": "8.57",
+   "position": "designer",
+   "joinDate": "2019-06-17",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2019-10-17",
+   "salary": 15000,
+   "notes": "Sheet platform: Web designer\nStipend start: 2019-08-17"
+  },
+  "history": [
+   {
+    "effectiveDate": "2019-10-17",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2021-05-01",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-04-01",
+    "amount": 15000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Deval savaliya",
+   "qualification": "Diploma Eng",
+   "passingYear": "2020",
+   "position": "android",
+   "joinDate": "2021-05-02",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 3000,
+   "salaryStartDate": "2021-08-01",
+   "salary": 8000,
+   "notes": "Sheet platform: Android"
+  },
+  "history": [
+   {
+    "effectiveDate": "2021-06-01",
+    "amount": 3000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-08-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Sonam Hinsu",
+   "qualification": "BE",
+   "passingYear": "2015",
+   "percentage": "7.9",
+   "position": "android",
+   "joinDate": "2019-06-17",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2019-10-17",
+   "salary": 15000,
+   "notes": "Sheet platform: Android"
+  },
+  "history": [
+   {
+    "effectiveDate": "2019-10-17",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2021-05-01",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-03-01",
+    "amount": 15000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Krupal mehta",
+   "qualification": "BBA",
+   "passingYear": "2022",
+   "percentage": "0.53",
+   "position": "bde",
+   "joinDate": "2022-01-09",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "notes": "Sheet platform: BDE"
+  },
+  "history": []
+ },
+ {
+  "employee": {
+   "fullName": "Bhargav Chovatiya",
+   "qualification": "BE Computer Engineering",
+   "passingYear": "2022",
+   "position": "web_developer",
+   "joinDate": "2021-07-07",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 4000,
+   "salaryStartDate": "2022-03-01",
+   "salary": 10000,
+   "notes": "Sheet platform: Web Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2021-12-07",
+    "amount": 4000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-03-01",
+    "amount": 7000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-06-01",
+    "amount": 10000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Prayag Amrutiya",
+   "qualification": "BCA",
+   "passingYear": "2021",
+   "position": "flutter",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2022-06-01",
+   "salary": 8000,
+   "notes": "Sheet platform: Flutter developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2022-06-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Bhakhar Jigar",
+   "qualification": "MCA",
+   "passingYear": "2022",
+   "position": "flutter",
+   "joinDate": "2022-11-07",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salary": 8000,
+   "notes": "Sheet platform: Flutter developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2022-11-11",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Dhaval Pedhadhiya",
+   "qualification": "BCA",
+   "passingYear": "2020",
+   "position": "android",
+   "joinDate": "2023-01-05",
+   "employmentType": "experienced",
+   "employeeStatus": "active",
+   "trainingMonths": 2,
+   "hasStipend": true,
+   "stipendAmount": 10000,
+   "salary": 10000,
+   "notes": "Sheet platform: Experience android\n4th: Starting 10k after 2 month 12k"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-05-01",
+    "amount": 10000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Sachin M Vyas",
+   "qualification": "Diploma Eng",
+   "passingYear": "2020",
+   "position": "flutter",
+   "joinDate": "2021-01-19",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 4000,
+   "salaryStartDate": "2021-08-01",
+   "salary": 15000,
+   "notes": "Sheet platform: Flutter developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2021-05-01",
+    "amount": 4000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-08-01",
+    "amount": 10000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-08-01",
+    "amount": 15000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-04-01",
+    "amount": 18000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Dharmik panseriya",
+   "qualification": "BE",
+   "passingYear": "2022",
+   "percentage": "0.67",
+   "position": "digital_marketing",
+   "joinDate": "2022-08-22",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 2,
+   "hasStipend": true,
+   "stipendAmount": 10000,
+   "salary": 10000,
+   "notes": "Sheet platform: Digital marketing\n2nd: 2 month stipend 4000 and after 10k"
+  },
+  "history": [
+   {
+    "effectiveDate": "2022-11-01",
+    "amount": 10000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Shwet Dadhaniya",
+   "qualification": "Diploma Eng",
+   "passingYear": "2022",
+   "percentage": "5.65",
+   "position": "designer",
+   "joinDate": "2022-09-20",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 4,
+   "hasStipend": true,
+   "stipendAmount": 4000,
+   "salaryStartDate": "2023-02-01",
+   "salary": 8000,
+   "notes": "Sheet platform: Designer\n2nd: 4 month intership"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-01-01",
+    "amount": 4000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-02-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Khyati Trambadiya",
+   "qualification": "MCA",
+   "passingYear": "2015",
+   "position": "web_developer",
+   "joinDate": "2023-02-20",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 15000,
+   "salary": 15000,
+   "notes": "Sheet platform: Web Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-06-01",
+    "amount": 15000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Sagar Chauhan",
+   "qualification": "BCA",
+   "passingYear": "2023",
+   "position": "flutter",
+   "joinDate": "2023-01-05",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2023-11-01",
+   "salary": 8000,
+   "notes": "Sheet platform: Flutter Trainee\nStipend start: 2023-01-09"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-11-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Shreya chotai",
+   "qualification": "MCA",
+   "passingYear": "2019",
+   "percentage": "8",
+   "position": "android",
+   "joinDate": "2019-06-17",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2019-10-17",
+   "salary": 20000,
+   "notes": "Sheet platform: Android"
+  },
+  "history": [
+   {
+    "effectiveDate": "2019-10-17",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2021-05-01",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-04-01",
+    "amount": 15000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-04-01",
+    "amount": 20000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-04-01",
+    "amount": 20000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-01-01",
+    "amount": 20000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Akshay Baraiya",
+   "qualification": "MSC IT",
+   "passingYear": "2024",
+   "position": "flutter",
+   "joinDate": "2024-01-15",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 4,
+   "notes": "Sheet platform: Flutter developer"
+  },
+  "history": []
+ },
+ {
+  "employee": {
+   "fullName": "SAHIL VASOYA",
+   "qualification": "B.VOC",
+   "passingYear": "2026",
+   "position": "flutter",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 5000,
+   "salaryStartDate": "2021-10-01",
+   "salary": 5000,
+   "notes": "Sheet platform: flutter developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-02-01",
+    "amount": 5000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-10-01",
+    "amount": 20000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Monil Limbasiya",
+   "qualification": "BE Computer Engineering",
+   "passingYear": "2023",
+   "position": "web_developer",
+   "joinDate": "2024-01-08",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 4,
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salary": 8000,
+   "notes": "Sheet platform: WEB developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2024-06-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Yash Bhut",
+   "qualification": "BE Computer Engineering",
+   "passingYear": "2023",
+   "position": "flutter",
+   "joinDate": "2024-01-15",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 3,
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salary": 8000,
+   "notes": "Sheet platform: Flutter Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2024-06-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Darshit goswami",
+   "qualification": "BE",
+   "passingYear": "2024",
+   "position": "bde",
+   "joinDate": "2024-02-21",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 12000,
+   "salary": 12000,
+   "notes": "Sheet platform: BDE"
+  },
+  "history": [
+   {
+    "effectiveDate": "2024-02-21",
+    "amount": 12000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Jeenal vala",
+   "qualification": "BE Computer Engineering",
+   "passingYear": "2022",
+   "position": "designer",
+   "joinDate": "2022-06-15",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 2,
+   "hasStipend": true,
+   "stipendAmount": 12000,
+   "salaryStartDate": "2023-06-15",
+   "salary": 15000,
+   "notes": "Sheet platform: Designer\n3rd: 2 month training 5000,After 12k 3 months and later 13k"
+  },
+  "history": [
+   {
+    "effectiveDate": "2022-09-01",
+    "amount": 12000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-06-15",
+    "amount": 15000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Janvi mehta",
+   "qualification": "BE",
+   "passingYear": "2018",
+   "percentage": "8.9",
+   "position": "web_developer",
+   "joinDate": "2024-08-01",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 4,
+   "notes": "Sheet platform: Web Developer\nSalary: 4 month evulation and after that salary intermediate increment"
+  },
+  "history": []
+ },
+ {
+  "employee": {
+   "fullName": "Thummar jay",
+   "qualification": "MCA",
+   "passingYear": "2023",
+   "position": "flutter",
+   "joinDate": "2024-01-04",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salary": 8000,
+   "notes": "Sheet platform: Flutter Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2024-08-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Uttam Jadav",
+   "qualification": "Bvoc",
+   "passingYear": "running",
+   "position": "digital_marketing",
+   "joinDate": "2024-01-10",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 3,
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salary": 8000,
+   "notes": "Sheet platform: Digital Marketer\n2nd: have to provide increment after 3 month or very next 3 month"
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-01-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Radhika Amaliya",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salary": 8000
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-06-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Vivek Chikhaliya",
+   "qualification": "BCA",
+   "passingYear": "2024",
+   "position": "flutter",
+   "joinDate": "2023-01-05",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2023-11-01",
+   "salary": 17000,
+   "notes": "Sheet platform: Flutter Trainee\nStipend start: 2023-01-09"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-11-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-02-01",
+    "amount": 11000,
+    "entryType": "mid_increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-11-01",
+    "amount": 17000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Gunjan sidapara",
+   "qualification": "BCA",
+   "passingYear": "2023",
+   "position": "graphic_design",
+   "joinDate": "2024-01-08",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salaryStartDate": "2024-08-01",
+   "salary": 8000,
+   "notes": "Sheet platform: Graphic Design"
+  },
+  "history": [
+   {
+    "effectiveDate": "2024-12-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-08-01",
+    "amount": 10000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Nikunj Javiya",
+   "qualification": "BCA",
+   "passingYear": "2024",
+   "position": "digital_marketing",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 10000,
+   "salary": 10000,
+   "notes": "Sheet platform: Digital Marketing"
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-10-01",
+    "amount": 10000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Mahek Gajipara",
+   "qualification": "BBA",
+   "passingYear": "2023",
+   "position": "designer",
+   "joinDate": "2026-01-01",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 15000,
+   "salary": 15000,
+   "notes": "Sheet platform: UI/UX designer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2026-05-01",
+    "amount": 15000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Mandlink Gaurav",
+   "qualification": "MCA(Atmiya)",
+   "passingYear": "2015",
+   "percentage": "8.45",
+   "position": "android",
+   "joinDate": "2014-12-17",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "salaryStartDate": "2015-06-15",
+   "salary": 63000,
+   "notes": "Sheet platform: Android\nStipend start: 2015-03-15"
+  },
+  "history": [
+   {
+    "effectiveDate": "2015-06-15",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2016-06-16",
+    "amount": 13000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2016-12-16",
+    "amount": 16000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2017-06-01",
+    "amount": 23000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2018-06-01",
+    "amount": 30000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2019-06-01",
+    "amount": 37000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2020-08-01",
+    "amount": 45000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-08-01",
+    "amount": 53000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-08-01",
+    "amount": 60000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-08-01",
+    "amount": 67000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-08-01",
+    "amount": 73000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-09-01",
+    "amount": 50000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-03-01",
+    "amount": 63000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Pratik vekariya",
+   "qualification": "BE-cse",
+   "passingYear": "2018",
+   "percentage": "6.69",
+   "position": "android",
+   "joinDate": "2018-01-22",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2018-01-08",
+   "salary": 40000,
+   "notes": "Sheet platform: Android\nR: 50,000(45000 we offer) Committed to work."
+  },
+  "history": [
+   {
+    "effectiveDate": "2018-01-08",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   },
+   {
+    "effectiveDate": "2019-08-01",
+    "amount": 12000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2020-10-01",
+    "amount": 16000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2021-10-01",
+    "amount": 20000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2022-10-01",
+    "amount": 27000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-10-01",
+    "amount": 35000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-10-01",
+    "amount": 42500,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-10-01",
+    "amount": 33000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-03-01",
+    "amount": 40000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Dhwani dhuliya",
+   "qualification": "BE in RK",
+   "passingYear": "2021",
+   "percentage": "0.7",
+   "position": "android",
+   "joinDate": "2022-01-09",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 10000,
+   "salaryStartDate": "2023-04-01",
+   "salary": 30000,
+   "notes": "Sheet platform: Android + Flutter deve\n5th: 38000 we offer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2022-09-01",
+    "amount": 10000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-04-01",
+    "amount": 15000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-02-01",
+    "amount": 18000,
+    "entryType": "mid_increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-04-01",
+    "amount": 23000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-05-01",
+    "amount": 30000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-09-01",
+    "amount": 21000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-03-01",
+    "amount": 30000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "MEET Thumar",
+   "qualification": "BE",
+   "passingYear": "2022",
+   "percentage": "7.64",
+   "position": "web_developer",
+   "joinDate": "2022-01-09",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 4000,
+   "salaryStartDate": "2023-03-01",
+   "salary": 19000,
+   "notes": "Sheet platform: WEB developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2022-11-01",
+    "amount": 4000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2023-03-01",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-02-01",
+    "amount": 10000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-06-01",
+    "amount": 13000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-06-01",
+    "amount": 21000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-01-01",
+    "amount": 19000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Vishva Trada",
+   "qualification": "BCA",
+   "passingYear": "2023",
+   "position": "graphic_design",
+   "joinDate": "2023-08-21",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2023-11-21",
+   "salary": 20000,
+   "notes": "Sheet platform: Graphic Design"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-11-21",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-12-01",
+    "amount": 13500,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-03-01",
+    "amount": 18000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-06-01",
+    "amount": 20000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Raj Amrutiya",
+   "qualification": "BE",
+   "passingYear": "2023",
+   "position": "android",
+   "joinDate": "2023-08-21",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 5000,
+   "salaryStartDate": "2024-02-21",
+   "salary": 35000,
+   "notes": "Sheet platform: Android Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2023-12-21",
+    "amount": 5000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-02-21",
+    "amount": 8000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2024-07-01",
+    "amount": 10000,
+    "entryType": "initial",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-02-01",
+    "amount": 17000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-01-01",
+    "amount": 26000,
+    "entryType": "increment",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-07-01",
+    "amount": 35000,
+    "entryType": "increment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Savan Pipaliya",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salaryStartDate": "2025-03-01",
+   "salary": 8000
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-03-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-03-01",
+    "amount": 15000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Shubh Sitapara",
+   "qualification": "BE",
+   "passingYear": "2025",
+   "position": "flutter",
+   "joinDate": "2025-01-05",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 8000,
+   "salaryStartDate": "2025-03-01",
+   "salary": 8000,
+   "notes": "Sheet platform: Flutter Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-09-01",
+    "amount": 8000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2025-03-01",
+    "amount": 11000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Harsh Ghoniya",
+   "qualification": "BE",
+   "passingYear": "2025",
+   "position": "other",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "hasStipend": true,
+   "stipendAmount": 10000,
+   "salary": 10000,
+   "notes": "Sheet platform: Mobile App Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-12-15",
+    "amount": 10000,
+    "entryType": "stipend",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Mishva Sankhavara",
+   "qualification": "BE",
+   "passingYear": "2026",
+   "position": "other",
+   "joinDate": "2025-11-03",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 6,
+   "hasStipend": true,
+   "stipendAmount": 5000,
+   "salaryStartDate": "2026-05-01",
+   "salary": 15000,
+   "notes": "Sheet platform: Mobile App Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-03-01",
+    "amount": 5000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-05-01",
+    "amount": 15000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Pooja Dholariya",
+   "qualification": "BE",
+   "passingYear": "2026",
+   "position": "other",
+   "joinDate": "2025-11-03",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 6,
+   "hasStipend": true,
+   "stipendAmount": 5000,
+   "salaryStartDate": "2026-05-01",
+   "salary": 15000,
+   "notes": "Sheet platform: Mobile App Developer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2025-03-01",
+    "amount": 5000,
+    "entryType": "stipend",
+    "note": ""
+   },
+   {
+    "effectiveDate": "2026-05-01",
+    "amount": 15000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Hetvi makadiya",
+   "qualification": "B.Tech",
+   "passingYear": "2026",
+   "position": "designer",
+   "joinDate": "2026-02-09",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 3,
+   "salaryStartDate": "2026-05-01",
+   "salary": 10000,
+   "notes": "Sheet platform: Ui/UX designer"
+  },
+  "history": [
+   {
+    "effectiveDate": "2026-05-01",
+    "amount": 10000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Manav Ramani",
+   "qualification": "B.Tech",
+   "passingYear": "2026",
+   "position": "digital_marketing",
+   "joinDate": "2026-04-08",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "trainingMonths": 4,
+   "salaryStartDate": "2026-08-01",
+   "salary": 12000,
+   "notes": "Sheet platform: Digital marketing"
+  },
+  "history": [
+   {
+    "effectiveDate": "2026-08-01",
+    "amount": 12000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Shyam Padhiya",
+   "qualification": "BBA",
+   "passingYear": "2026",
+   "position": "digital_marketing",
+   "joinDate": "2026-08-04",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2026-08-04",
+   "salary": 12000,
+   "notes": "Sheet platform: Digital marketing"
+  },
+  "history": [
+   {
+    "effectiveDate": "2026-08-04",
+    "amount": 12000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Joshi Vidhi",
+   "qualification": "MBA",
+   "passingYear": "2026",
+   "position": "bde",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salaryStartDate": "2026-06-01",
+   "salary": 23000,
+   "notes": "Sheet platform: BDE"
+  },
+  "history": [
+   {
+    "effectiveDate": "2026-06-01",
+    "amount": 23000,
+    "entryType": "initial",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "employee": {
+   "fullName": "Malvi Manvar",
+   "qualification": "B.tech",
+   "passingYear": "2024",
+   "position": "designer",
+   "employmentType": "fresher",
+   "employeeStatus": "active",
+   "salary": 10000,
+   "notes": "Sheet platform: Ui/UX designer"
+  },
+  "history": [
+   {
+    "effectiveDate": null,
+    "amount": 10000,
+    "entryType": "initial",
+    "note": "date inferred from sheet"
+   }
+  ]
+ }
+]

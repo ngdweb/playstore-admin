@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* ---- Print / Save-as-PDF -------------------------------------------------
+   Used by the invoice screen. Everything on the page is hidden except the
+   element marked `.print-area`, which is lifted to the top-left of the sheet.
+   Visibility (rather than display:none) is used so the layout inside the
+   invoice isn't recalculated and broken.                                   */
+@media print {
+  /* margin:0 stops Chrome/Edge printing their own URL + date/time header and
+     footer. The page's own breathing room comes from .print-area's padding. */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    /* Inset from the paper edge: @page margin is 0 (to suppress the browser's
+       URL/date header), so the frame is created here instead. This also keeps
+       the border away from the printer's unprintable edge. */
+    left: 5mm;
+    top: 5mm;
+    width: calc(100% - 10mm);
+    /* Fill the sheet so the frame's bottom edge matches the other three sides
+       instead of hugging the last line of content. A4 is 297mm tall: minus the
+       5mm top and bottom insets, less 1mm of slack so rounding can't tip the
+       box onto a blank second page. min-height (not height) so a long invoice
+       can still grow past one page. */
+    min-height: 286mm;
+    padding: 7mm;
+    margin: 0;
+    border: 1px solid #334155 !important; /* soft black frame */
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Buttons, nav and anything else not wanted on paper. */
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  /* Keep table rows and the totals block from splitting across pages. */
+  table,
+  .avoid-break {
+    break-inside: avoid;
+  }
+}
