@@ -10,8 +10,11 @@ import AccountForm from "./pages/AccountForm";
 import AppsList from "./pages/AppsList";
 import AppDetail from "./pages/AppDetail";
 import AppForm from "./pages/AppForm";
+import AppsCompare from "./pages/AppsCompare";
+import AppDetailFull from "./pages/AppDetailFull";
 import Portfolio from "./pages/Portfolio";
 import NgdApps from "./pages/NgdApps";
+import LinksList from "./pages/LinksList";
 import ClientsList from "./pages/ClientsList";
 import ClientDetail from "./pages/ClientDetail";
 import ClientForm from "./pages/ClientForm";
@@ -32,6 +35,17 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+
+      {/* Compare view renders standalone — NO sidebar/Layout — so a shared link is
+          a clean full-page view. A saved :linkId link is PUBLIC (no login), so it
+          opens for anyone who has the link. The ids-based form still needs sign-in
+          (it reads the apps cache). */}
+      <Route path="/apps/compare" element={<ProtectedRoute><AppsCompare /></ProtectedRoute>} />
+      <Route path="/apps/compare/:linkId" element={<AppsCompare />} />
+      {/* Full-screen (sidebar-less) app detail — used by "Full detail →" on a
+          compare page so drilling in stays full-screen. Signed-in only. Normal
+          /apps/:id (inside Layout, with sidebar) is unchanged. */}
+      <Route path="/apps/:id/full" element={<ProtectedRoute requireView="apps"><AppDetailFull /></ProtectedRoute>} />
 
       <Route
         element={
@@ -82,6 +96,9 @@ export default function App() {
         <Route path="users/:id/edit" element={<ProtectedRoute adminOnly><UserForm /></ProtectedRoute>} />
 
         <Route path="audit" element={<ProtectedRoute adminOnly><AuditLog /></ProtectedRoute>} />
+
+        {/* Saved compare links — admin-only management screen. */}
+        <Route path="links" element={<ProtectedRoute adminOnly><LinksList /></ProtectedRoute>} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

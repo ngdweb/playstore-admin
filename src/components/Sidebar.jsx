@@ -13,6 +13,7 @@ import {
   Archive,
   UserCog,
   ScrollText,
+  Link2,
   LogOut,
   KeyRound,
 } from "lucide-react";
@@ -39,6 +40,7 @@ export default function Sidebar({ onNavigate }) {
     { to: "/business-profile", label: "Business Profile", icon: Building2, show: isAdmin },
     { to: "/users", label: "Users", icon: UserCog, show: isAdmin },
     { to: "/audit", label: "Audit Log", icon: ScrollText, show: isAdmin },
+    { to: "/links", label: "Links", icon: Link2, show: isAdmin },
   ];
 
   const base =

@@ -51,6 +51,26 @@ export default function FilterBar({
               </select>
             )}
 
+            {f.type === "pills" && (
+              <div className="flex gap-1 rounded-lg bg-slate-100 p-1">
+                {[{ value: "all", label: "All" }, ...f.options].map((o) => {
+                  const active = (values[f.key] ?? "all") === o.value;
+                  return (
+                    <button
+                      key={o.value}
+                      type="button"
+                      onClick={() => onChange(f.key, o.value)}
+                      className={`rounded-md px-3 py-1 text-sm font-medium ${
+                        active ? "bg-white text-indigo-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
+                      }`}
+                    >
+                      {o.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {f.type === "boolean" && (
               <select
                 className={ctrlCls}

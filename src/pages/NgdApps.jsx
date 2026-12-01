@@ -4,12 +4,15 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 import { ExternalLink, Search, Smartphone, Apple, Handshake, Tag } from "lucide-react";
 import { db } from "../firebase";
 import { STORE_OPTIONS } from "../config/accountFields";
-import { APP_PLATFORM_OPTIONS } from "../config/appFields";
+import { APP_PLATFORM_OPTIONS, APP_TYPE_OPTIONS } from "../config/appFields";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
+import { useToast } from "../context/ToastContext";
 import { usePermissions } from "../hooks/usePermissions";
+import { openCompare } from "../lib/compareLinks";
 import { StatusBadge } from "../components/Badge";
 import AppIcon from "../components/AppIcon";
+import SelectCircle from "../components/SelectCircle";
 import Spinner from "../components/Spinner";
 
 const PLATFORMS = [
@@ -18,6 +21,9 @@ const PLATFORMS = [
   { value: "ios", label: "Apple" },
 ];
 
+// App / Game pill filter (the `type` field). Account apps have no websites.
+const CATEGORIES = [{ value: "all", label: "All" }, ...APP_TYPE_OPTIONS];
+
 // Our own apps (the ones published under our accounts). Client/portfolio-only
 // entries are deliberately excluded — those live on the Portfolio screen.
 export default function NgdApps() {
@@ -25,6 +31,7 @@ export default function NgdApps() {
   const { profile } = useAuth();
   const { can } = usePermissions();
   const { apps: cachedApps, loading: cacheLoading } = useData();
+  const toast = useToast();
   const uid = profile?.id;
 
   // If the user can read the apps collection, the cache already has everything.
@@ -54,7 +61,25 @@ export default function NgdApps() {
 
   const [search, setSearch] = useState("");
   const [platform, setPlatform] = useState("all");
+  const [cat, setCat] = useState("all"); // App / Game (the `type` field)
   const [accountId, setAccountId] = useState("all");
+  const [selected, setSelected] = useState(() => new Set()); // ids ticked for "Open selected"
+
+  const toggleSelect = (id) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  // Create a shareable compare link for the ticked apps and open it in a new tab.
+  const openSelected = () => {
+    const items = rows.filter((r) => selected.has(r.id)).map((r) => ({ kind: "app", data: r }));
+    if (items.length === 0) return;
+    setSelected(new Set());
+    openCompare(items, navigate, () => toast.error("Couldn’t create the compare link"));
+  };
 
   const accountOptions = useMemo(() => {
     const m = new Map();
@@ -70,6 +95,8 @@ export default function NgdApps() {
     let out = source;
     if (accountId !== "all") out = out.filter((a) => a.accountId === accountId);
     if (platform !== "all") out = out.filter((a) => a.storeType === platform);
+    // Missing `type` counts as "app" so every app is included.
+    if (cat !== "all") out = out.filter((a) => (a.type || "app") === cat);
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       out = out.filter(
@@ -79,13 +106,27 @@ export default function NgdApps() {
       );
     }
     return [...out].sort((a, b) => String(a.appName ?? "").localeCompare(String(b.appName ?? "")));
-  }, [source, accountId, platform, search]);
+  }, [source, accountId, platform, cat, search]);
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold text-slate-900">NGD Apps</h1>
-        <p className="text-sm text-slate-500">Apps published under our own accounts.</p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">NGD Apps</h1>
+          <p className="text-sm text-slate-500">Apps published under our own accounts.</p>
+        </div>
+        <button
+          onClick={openSelected}
+          disabled={selected.size === 0}
+          title="Open a new tab showing each selected app's detail in its own box"
+          className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
+            selected.size === 0
+              ? "cursor-not-allowed border border-slate-200 text-slate-300"
+              : "bg-indigo-600 text-white hover:bg-indigo-700"
+          }`}
+        >
+          <ExternalLink size={15} /> Open selected{selected.size ? ` (${selected.size})` : ""}
+        </button>
       </div>
 
       {/* Filters */}
@@ -111,6 +152,19 @@ export default function NgdApps() {
               }`}
             >
               {p.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-1 rounded-lg bg-slate-100 p-1">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.value}
+              onClick={() => setCat(c.value)}
+              className={`rounded-md px-3 py-1 text-sm font-medium ${
+                cat === c.value ? "bg-white text-indigo-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
+              }`}
+            >
+              {c.label}
             </button>
           ))}
         </div>
@@ -144,7 +198,12 @@ export default function NgdApps() {
           {rows.map((a) => (
             // The whole card is the store link. Apps without a URL fall back to
             // the app detail screen so the card is never a dead end.
-            <CardShell key={a.id} app={a} onOpenDetail={() => navigate(`/apps/${a.id}`)}>
+            <CardShell
+              key={a.id}
+              app={a}
+              selected={selected.has(a.id)}
+              onOpenDetail={() => navigate(`/apps/${a.id}`)}
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <AppIcon info={{ icon: a.iconUrl }} size={40} />
@@ -153,7 +212,15 @@ export default function NgdApps() {
                     <div className="truncate text-xs text-slate-400">{a.accountName || "—"}</div>
                   </div>
                 </div>
-                <StoreBadge storeType={a.storeType} />
+                <div className="flex shrink-0 items-center gap-2">
+                  <StoreBadge storeType={a.storeType} />
+                  <SelectCircle
+                    selected={selected.has(a.id)}
+                    onToggle={() => toggleSelect(a.id)}
+                    disabled={!!a.collaboration}
+                    title={a.collaboration ? "Collaboration apps can’t be selected" : undefined}
+                  />
+                </div>
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -206,9 +273,10 @@ export default function NgdApps() {
 
 // Clicking a card opens the app's store listing in a new tab. Apps that have no
 // store URL yet fall back to opening the app detail screen instead.
-function CardShell({ app, onOpenDetail, children }) {
-  const cls =
-    "flex cursor-pointer flex-col rounded-xl border border-slate-200 bg-white p-4 no-underline hover:border-indigo-300";
+function CardShell({ app, selected, onOpenDetail, children }) {
+  const cls = `flex cursor-pointer flex-col rounded-xl border bg-white p-4 no-underline hover:border-indigo-300 ${
+    selected ? "border-indigo-400 ring-1 ring-indigo-200" : "border-slate-200"
+  }`;
 
   if (app.appUrl) {
     return (

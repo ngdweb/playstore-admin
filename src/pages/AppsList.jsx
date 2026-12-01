@@ -18,11 +18,13 @@ import { usePermissions } from "../hooks/usePermissions";
 import { useToast } from "../context/ToastContext";
 import { applyFilters, distinct } from "../lib/filters";
 import { exportCsv } from "../lib/exportCsv";
+import { openCompare } from "../lib/compareLinks";
 import { setStatus } from "../lib/firestoreHelpers";
 import FilterBar from "../components/FilterBar";
 import ConfirmDialog from "../components/ConfirmDialog";
 import AppIcon from "../components/AppIcon";
 import Spinner from "../components/Spinner";
+import SelectCircle from "../components/SelectCircle";
 import { StatusBadge } from "../components/Badge";
 
 const SORT_OPTIONS = [
@@ -42,6 +44,7 @@ export default function AppsList() {
   const [ranges, setRanges] = useState({});
   const [sort, setSort] = useState({ key: "appName", dir: "asc" });
   const [confirmTarget, setConfirmTarget] = useState(null); // { row, action }
+  const [selected, setSelected] = useState(() => new Set()); // ids ticked for "Open selected"
 
   const viewingArchived = equals.status === "archived";
 
@@ -92,6 +95,22 @@ export default function AppsList() {
     setRanges({});
   };
 
+  const toggleSelect = (id) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  // Create a shareable compare link for the ticked apps and open it in a new tab.
+  const openSelected = () => {
+    const items = rows.filter((r) => selected.has(r.id)).map((r) => ({ kind: "app", data: r }));
+    if (items.length === 0) return;
+    setSelected(new Set());
+    openCompare(items, navigate, () => toast.error("Couldn’t create the compare link"));
+  };
+
   const doStatus = async () => {
     const { row, action } = confirmTarget;
     setConfirmTarget(null);
@@ -111,7 +130,7 @@ export default function AppsList() {
       label: "Account",
       options: accounts.map((a) => ({ value: a.id, label: a.accountName })),
     },
-    { type: "select", key: "type", label: "Type", options: APP_TYPE_OPTIONS },
+    { type: "pills", key: "type", label: "Type", options: APP_TYPE_OPTIONS },
     { type: "select", key: "storeType", label: "Store", options: STORE_OPTIONS },
     { type: "select", key: "appStatus", label: "App Status", options: APP_STATUS_OPTIONS },
     { type: "select", key: "platform", label: "Platform", options: APP_PLATFORM_OPTIONS },
@@ -168,6 +187,18 @@ export default function AppsList() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold text-slate-900">Apps</h1>
         <div className="flex gap-2">
+          <button
+            onClick={openSelected}
+            disabled={selected.size === 0}
+            title="Open a new tab showing each selected app's detail in its own box"
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
+              selected.size === 0
+                ? "cursor-not-allowed border border-slate-200 text-slate-300"
+                : "bg-indigo-600 text-white hover:bg-indigo-700"
+            }`}
+          >
+            <ExternalLink size={15} /> Open selected{selected.size ? ` (${selected.size})` : ""}
+          </button>
           <button
             onClick={() => exportCsv(rows, columns, "apps")}
             className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
@@ -234,6 +265,8 @@ export default function AppsList() {
               app={r}
               viewingArchived={viewingArchived}
               can={can}
+              selected={selected.has(r.id)}
+              onToggleSelect={() => toggleSelect(r.id)}
               onOpen={() => navigate(`/apps/${r.id}`)}
               onEdit={() => navigate(`/apps/${r.id}/edit`)}
               onArchive={() => setConfirmTarget({ row: r, action: "archive" })}
@@ -262,12 +295,14 @@ export default function AppsList() {
   );
 }
 
-function AppCard({ app, viewingArchived, can, onOpen, onEdit, onArchive, onRestore }) {
+function AppCard({ app, viewingArchived, can, selected, onToggleSelect, onOpen, onEdit, onArchive, onRestore }) {
   const platformLabel = APP_PLATFORM_OPTIONS.find((o) => o.value === app.platform)?.label;
   return (
     <div
       onClick={onOpen}
-      className="flex cursor-pointer flex-col rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300"
+      className={`flex cursor-pointer flex-col rounded-xl border bg-white p-4 hover:border-indigo-300 ${
+        selected ? "border-indigo-400 ring-1 ring-indigo-200" : "border-slate-200"
+      }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -277,7 +312,15 @@ function AppCard({ app, viewingArchived, can, onOpen, onEdit, onArchive, onResto
             <div className="truncate text-xs text-slate-400">{app.accountName || "—"}</div>
           </div>
         </div>
-        <StoreBadge storeType={app.storeType} />
+        <div className="flex shrink-0 items-center gap-2">
+          <StoreBadge storeType={app.storeType} />
+          <SelectCircle
+            selected={selected}
+            onToggle={onToggleSelect}
+            disabled={!!app.collaboration}
+            title={app.collaboration ? "Collaboration apps can’t be selected" : undefined}
+          />
+        </div>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5">

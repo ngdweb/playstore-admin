@@ -51,7 +51,7 @@ const LINK_META = {
   websiteUrl: { label: "Website", icon: Globe },
 };
 
-export default function AppDetail() {
+export default function AppDetail({ compact = false }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { apps, refresh } = useData();
@@ -94,10 +94,15 @@ export default function AppDetail() {
   };
   const showable = (key) => visible(key) && hasValue(key);
 
-  const links = LINK_KEYS.filter(showable);
+  // Compact (full-screen compare) mode drops the Figma chip.
+  const links = LINK_KEYS.filter(showable).filter((k) => !(compact && k === "figmaUrl"));
 
-  // Build the grid sections, then sweep up any ungrouped config fields.
-  const grouped = GROUPS.map((g) => ({ ...g, keys: g.keys.filter(showable) })).filter(
+  // Build the grid sections, then sweep up any ungrouped config fields. Compact
+  // mode hides the Availability and Collaboration sections.
+  const activeGroups = compact
+    ? GROUPS.filter((g) => g.title !== "Availability" && g.title !== "Collaboration")
+    : GROUPS;
+  const grouped = activeGroups.map((g) => ({ ...g, keys: g.keys.filter(showable) })).filter(
     (g) => g.keys.length
   );
   const accounted = new Set([...HEADER_KEYS, ...LINK_KEYS, "notes", ...GROUPS.flatMap((g) => g.keys)]);
@@ -199,24 +204,26 @@ export default function AppDetail() {
             </div>
           </div>
 
-          <div className="flex shrink-0 gap-2">
-            {canEdit && (
-              <button
-                onClick={() => navigate(`/apps/${id}/edit`)}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
-              >
-                <Pencil size={15} /> Edit
-              </button>
-            )}
-            {can("apps", "archive") && (
-              <button
-                onClick={() => setConfirming(true)}
-                className="flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-              >
-                <Archive size={15} /> Archive
-              </button>
-            )}
-          </div>
+          {!compact && (
+            <div className="flex shrink-0 gap-2">
+              {canEdit && (
+                <button
+                  onClick={() => navigate(`/apps/${id}/edit`)}
+                  className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                >
+                  <Pencil size={15} /> Edit
+                </button>
+              )}
+              {can("apps", "archive") && (
+                <button
+                  onClick={() => setConfirming(true)}
+                  className="flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+                >
+                  <Archive size={15} /> Archive
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Link chips — keeps long URLs out of the layout */}
@@ -281,7 +288,8 @@ export default function AppDetail() {
         </section>
       )}
 
-      {/* ── Next version tasks ─────────────────────────────────────────── */}
+      {/* ── Next version tasks (hidden in compact/full-screen mode) ─────── */}
+      {!compact && (
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-3 flex items-center justify-between gap-4">
           <h2 className="text-lg font-semibold text-slate-900">Next Version Tasks</h2>
@@ -360,6 +368,7 @@ export default function AppDetail() {
           </ul>
         )}
       </section>
+      )}
 
       {/* Footer meta */}
       <p className="px-1 text-xs text-slate-400">

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import {
   ExternalLink,
@@ -22,11 +23,13 @@ import { PORTFOLIO_APP_FIELDS, PORTFOLIO_TECH_OPTIONS, PORTFOLIO_TYPE_OPTIONS } 
 import { APP_PLATFORM_OPTIONS } from "../config/appFields";
 import { createEntity, updateEntity, deleteEntity } from "../lib/firestoreHelpers";
 import { exportText } from "../lib/exportText";
+import { openCompare } from "../lib/compareLinks";
 import { StatusBadge } from "../components/Badge";
 import Spinner from "../components/Spinner";
 import EntityForm from "../components/EntityForm";
 import ConfirmDialog from "../components/ConfirmDialog";
 import AppIcon from "../components/AppIcon";
+import SelectCircle from "../components/SelectCircle";
 
 const PLATFORMS = [
   { value: "all", label: "All" },
@@ -41,6 +44,9 @@ const TYPES = [
   { value: "client", label: "Client" },
 ];
 
+// App / Game / Website category pills (the `type` field), with an "All" option.
+const CATEGORIES = [{ value: "all", label: "All" }, ...PORTFOLIO_TYPE_OPTIONS];
+
 // The two sources store `platform` against different option lists — account apps
 // use APP_PLATFORM_OPTIONS, client apps the wider PORTFOLIO_TECH_OPTIONS — so the
 // card looks the value up in both. Overlapping values (flutter, react) agree.
@@ -50,6 +56,7 @@ const PLATFORM_LABELS = new Map(
 const platformLabel = (value) => (value ? PLATFORM_LABELS.get(value) ?? value : null);
 
 export default function Portfolio() {
+  const navigate = useNavigate();
   const { profile } = useAuth();
   const { isAdmin, can } = usePermissions();
   const { apps: cachedApps, loading: cacheLoading } = useData();
@@ -73,6 +80,27 @@ export default function Portfolio() {
   const [editing, setEditing] = useState(null); // client app being edited, or null = new
   const [busy, setBusy] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [selected, setSelected] = useState(() => new Set()); // `${_kind}-${id}` keys ticked for "Open selected"
+
+  const selKey = (a) => `${a._kind}-${a.id}`;
+  const toggleSelect = (key) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+
+  // Create a shareable compare link for the ticked cards and open it in a new tab.
+  // Account apps render the app header; client entries render their portfolio one.
+  const openSelected = () => {
+    const items = rows
+      .filter((a) => selected.has(selKey(a)))
+      .map((a) => ({ kind: a._kind === "client" ? "portfolio" : "app", data: a }));
+    if (items.length === 0) return;
+    setSelected(new Set());
+    openCompare(items, navigate, () => toast.error("Couldn’t create the compare link"));
+  };
 
   // Sub-user's account apps come via the security rule (portfolioUserIds).
   useEffect(() => {
@@ -235,6 +263,18 @@ export default function Portfolio() {
         </div>
         <div className="flex gap-2">
           <button
+            onClick={openSelected}
+            disabled={selected.size === 0}
+            title="Open a new tab showing each selected card's detail in its own box"
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
+              selected.size === 0
+                ? "cursor-not-allowed border border-slate-200 text-slate-300"
+                : "bg-indigo-600 text-white hover:bg-indigo-700"
+            }`}
+          >
+            <ExternalLink size={15} /> Open selected{selected.size ? ` (${selected.size})` : ""}
+          </button>
+          <button
             onClick={exportList}
             title="Download the listed apps as a .txt file (name + URL)"
             className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
@@ -289,18 +329,19 @@ export default function Portfolio() {
             </button>
           ))}
         </div>
-        <select
-          value={cat}
-          onChange={(e) => setCat(e.target.value)}
-          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-        >
-          <option value="all">All types</option>
-          {PORTFOLIO_TYPE_OPTIONS.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
+        <div className="flex gap-1 rounded-lg bg-slate-100 p-1">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.value}
+              onClick={() => setCat(c.value)}
+              className={`rounded-md px-3 py-1 text-sm font-medium ${
+                cat === c.value ? "bg-white text-indigo-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
+              }`}
+            >
+              {c.label}
+            </button>
           ))}
-        </select>
+        </div>
         {accountOptions.length > 0 && (
           <select
             value={accountId}
@@ -331,7 +372,12 @@ export default function Portfolio() {
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((a) => (
-            <div key={`${a._kind}-${a.id}`} className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
+            <div
+              key={`${a._kind}-${a.id}`}
+              className={`flex flex-col rounded-xl border bg-white p-4 ${
+                selected.has(selKey(a)) ? "border-indigo-400 ring-1 ring-indigo-200" : "border-slate-200"
+              }`}
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <AppIcon info={{ icon: a.iconUrl }} size={40} />
@@ -347,7 +393,13 @@ export default function Portfolio() {
                     </div>
                   </div>
                 </div>
-                <PlatformBadge item={a} />
+                <div className="flex shrink-0 items-center gap-2">
+                  <PlatformBadge item={a} />
+                  <SelectCircle
+                    selected={selected.has(selKey(a))}
+                    onToggle={() => toggleSelect(selKey(a))}
+                  />
+                </div>
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-1.5">

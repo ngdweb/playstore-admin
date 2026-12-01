@@ -128,5 +128,21 @@ service cloud.firestore {
       allow update: if false;                  // never editable
       allow delete: if isAdmin();
     }
+
+    // Compare links: shareable "Open selected" snapshots. Each holds a trimmed
+    // copy of the picked apps (header fields only — no sensitive data), so any
+    // signed-in user can open a link that was shared with them. Created by the
+    // "Open selected" button (admins and sub-users), immutable once made, and
+    // managed/deleted from the admin-only Links screen.
+    match /compareLinks/{id} {
+      // `get` is public so a shared link opens WITHOUT login — but only for
+      // someone who has the (random) link id. `list` stays admin-only so nobody
+      // can enumerate every link; the admin Links screen is the only lister.
+      allow get:    if true;
+      allow list:   if isAdmin();
+      allow create: if activeUser();
+      allow update: if false;                  // immutable snapshot
+      allow delete: if isAdmin();
+    }
   }
 }
